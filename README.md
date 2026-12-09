@@ -1,3 +1,11 @@
+# MedSecure — AI-Powered Medical Research Platform
+
+**Project status: Phase 1 — initial proof of concept and AWS deployment groundwork (in development).**
+
+MedSecure is a long-term personal engineering project combining medical research, backend development, cloud infrastructure and agentic AI. The initial version allows a user to search for medical research papers through natural-language prompts, retrieve and process the results from PubMed, and store them in AWS S3.
+
+This is only the beginning of a much larger project. I deliberately started with a simple workflow to establish the foundations before introducing more complex backend systems, distributed cloud infrastructure, additional MCP tools and more advanced AI models.
+
 # Stage 1 — Understanding NCBI server-side programs
 
 I began by learning how to make successful requests to the NCBI Entrez E-utilities API. My initial research focused on ESearch, EFetch and ESummary, which provide different ways of accessing database records.
