@@ -22,3 +22,7 @@ variable "ssh_cidr" {
   description = "CIDR block permitted to access EC2 via SSH"
   type        = string
 }
+
+variable "security_group_id" {
+  
+}

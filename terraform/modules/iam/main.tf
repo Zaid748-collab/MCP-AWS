@@ -28,11 +28,11 @@ resource "aws_iam_policy" "allow_ec2_access" {
 }
 
 resource "aws_iam_role_policy_attachment" "role-policy-attachment" {
-  role       = aws_iam_role.ec2_instance
+  role       = aws_iam_role.ec2_instance.name
   policy_arn = aws_iam_policy.allow_ec2_access.arn
 }
 
 resource "aws_iam_instance_profile" "ec2" {
-  name = var.aws_instance_profile_name.id
+  name = var.aws_instance_profile_name
   role = aws_iam_role.ec2_instance.id
 }

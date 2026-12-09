@@ -1,15 +1,11 @@
-output "instance_id" {
-  value = aws_instance.this.id
+output "vpc_id" {
+  value = aws_vpc.this.id
 }
 
-output "instance_arn" {
-  value = aws_instance.this.arn
+output "subnet_id" {
+  value = aws_subnet.public.id
 }
 
-output "public_ip" {
-  value = aws_instance.this.public_ip
-}
-
-output "private_ip" {
-  value = aws_instance.this.private_ip
+output "security_group_id" {
+  value = aws_security_group.ec2.id
 }

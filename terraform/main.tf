@@ -36,10 +36,10 @@ resource "aws_s3_bucket_versioning" "s3_versioning" {
 }
 
 resource "aws_s3_bucket_ownership_controls" "name" {
-    bucket = aws_s3_bucket.medsecure-files-tf.id
-    rule {
-      object_ownership = "BucketOwnerPreferred"
-    }
+  bucket = aws_s3_bucket.medsecure-files-tf.id
+  rule {
+    object_ownership = "BucketOwnerPreferred"
+  }
 }
 
 data "aws_iam_policy_document" "enforce_https" {
@@ -55,7 +55,7 @@ data "aws_iam_policy_document" "enforce_https" {
     actions = ["s3:*"]
 
     resources = [
-      aws_s3_bucket.medsecure-files-tf,
+      aws_s3_bucket.medsecure-files-tf.arn,
       "${aws_s3_bucket.medsecure-files-tf.arn}/*",
     ]
 
@@ -84,17 +84,19 @@ module "networking" {
   subnet_cidr       = "10.0.1.0/24"
   availability_zone = "eu-west-2a"
   ssh_cidr          = var.ssh_cidr
+  security_group_id = module.networking.security_group_id
 }
 
 module "ec2" {
   source = "./modules/ec2"
 
   aws_ami_id                = var.aws_ami_id
-  instance_type             = "t3.large"
+  instance_type             = "t3.small"
   aws_subnet_id             = module.networking.subnet_id
   security_group_id         = module.networking.security_group_id
   iam_instance_profile_name = module.iam.instance_profile_name
   ssh_key_pair_name         = var.ssh_key_pair_name
   storage_size              = 30
   instance_name             = "medsecure-ec2"
+  user_data                 = file("${path.module}/modules/scripts/setup.sh")
 }

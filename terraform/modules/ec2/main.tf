@@ -6,6 +6,7 @@ resource "aws_instance" "this" {
   iam_instance_profile        = var.iam_instance_profile_name
   key_name                    = var.ssh_key_pair_name
   associate_public_ip_address = true
+  user_data                   = var.user_data
 
   root_block_device {
     volume_size           = var.storage_size
